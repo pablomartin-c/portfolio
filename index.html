@@ -1106,10 +1106,11 @@ const cases = {
       cat: "Strava · Polar · Claude · Proyecto personal", title: "Entrenador personal con IA y datos",
       c: "Mis entrenos estaban repartidos: carrera, fuerza y fútbol en Strava; sueño, recuperación y actividad diaria en Polar. Quería juntarlo todo y tener cada día una respuesta clara sobre cómo voy y qué toca, sin preparar los datos a mano.",
       a: "Programé en Python la descarga de las dos API, con OAuth, control de límites y reintentos, y un modelo en estrella de 23 tablas para Power BI con 170 medidas DAX. Los cálculos los hace siempre Python; Claude solo los interpreta. Si en su análisis aparece un ritmo o un pulso que no está en los datos, se descarta. Encima monté una app móvil, un widget para iPhone y un agente que trabaja cada noche.",
-      r: "Más de 600 actividades desde 2018 en un solo modelo y 3 ejecuciones automáticas al día: a las 23:35 el agente analiza el entreno, lo compara con sesiones parecidas y propone el ajuste de mañana; a las 0:00 y a las 12:00 se actualizan los datos de Polar en la app. El código tiene 79 pruebas automáticas, con datos inventados.",
+      r: "Más de 600 actividades desde 2018 en un solo modelo y 3 ejecuciones automáticas al día: a las 23:35 el agente analiza el entreno, lo compara con sesiones parecidas y propone el ajuste de mañana; a las 0:00 y a las 12:00 se actualizan los datos de Polar en la app. El código tiene 80 pruebas automáticas, con datos inventados.",
       flowT: "Cómo funciona",
       flow: [["01","<b>Captura</b> · reloj Polar › Polar Flow › Strava"],["02","<b>Descarga</b> · API de Strava y Polar, solo lo nuevo"],["03","<b>Modelo</b> · Python calcula zonas, carga y ritmos, y guarda tablas Parquet"],["04","<b>Agente nocturno</b> · veredicto del entreno y ajuste para mañana, con aviso en el móvil"],["05","<b>App móvil y widget</b> · el día, el progreso y las sesiones que quedan esta semana"],["06","<b>Power BI</b> · informe de 4 páginas: inicio, actividades, carrera, y fuerza y fútbol"]],
       shots: [["hoy","App: el día y la carga de la semana"],["progreso","App: evolución por deporte"],["analisis","App: análisis de un entreno"],["widget","Widget: lo que queda esta semana"]], shotsT: "Pantallas · datos de ejemplo",
+      link: ["https://github.com/pablomartin-c/entrenador-strava", "Ver el código en GitHub ↗"],
       stack: ["Python", "pandas", "Power BI", "DAX", "Strava API", "Polar AccessLink API", "Claude Code", "MCP", "JavaScript", "pytest"]
     }
   },
@@ -1143,10 +1144,11 @@ const cases = {
       cat: "Strava · Polar · Claude · Personal project", title: "AI training coach on my own data",
       c: "My training data was scattered: running, strength and football in Strava; sleep, recovery and daily activity in Polar. I wanted it in one place, with a clear daily answer on how I am doing and what comes next, without preparing data by hand.",
       a: "I wrote the Python download for both APIs, with OAuth, rate-limit handling and retries, and a 23-table star schema for Power BI with 170 DAX measures. Python always does the maths; Claude only interprets it. If its analysis contains a pace or heart rate that is not in the data, it is discarded. On top of that I built a mobile app, an iPhone widget and an agent that works every night.",
-      r: "More than 600 activities since 2018 in a single model and 3 automatic runs a day: at 23:35 the agent analyses the workout, compares it with similar sessions and suggests tomorrow's adjustment; at 0:00 and 12:00 the Polar data in the app is refreshed. The code has 79 automated tests, run on made-up data.",
+      r: "More than 600 activities since 2018 in a single model and 3 automatic runs a day: at 23:35 the agent analyses the workout, compares it with similar sessions and suggests tomorrow's adjustment; at 0:00 and 12:00 the Polar data in the app is refreshed. The code has 80 automated tests, run on made-up data.",
       flowT: "How it works",
       flow: [["01","<b>Capture</b> · Polar watch › Polar Flow › Strava"],["02","<b>Download</b> · Strava and Polar APIs, new data only"],["03","<b>Model</b> · Python computes zones, load and pace, and stores Parquet tables"],["04","<b>Nightly agent</b> · workout verdict and tomorrow's adjustment, sent to my phone"],["05","<b>Mobile app and widget</b> · today, progress and the sessions left this week"],["06","<b>Power BI</b> · 4-page report: home, activities, running, and strength and football"]],
       shots: [["hoy","App: today and weekly load"],["progreso","App: progress by sport"],["analisis","App: analysis of a workout"],["widget","Widget: what is left this week"]], shotsT: "Screens in Spanish · sample data",
+      link: ["https://github.com/pablomartin-c/entrenador-strava", "See the code on GitHub ↗"],
       stack: ["Python", "pandas", "Power BI", "DAX", "Strava API", "Polar AccessLink API", "Claude Code", "MCP", "JavaScript", "pytest"]
     }
   }
