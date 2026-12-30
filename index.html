@@ -304,7 +304,7 @@ html.still { scroll-behavior: auto; }
           <article class="panel veil">
             <span class="mono" data-en="03 · The forecast">03 · La previsión</span>
             <h2 class="display" data-en="The signal in the noise.">La señal entre el ruido.</h2>
-            <p data-en="With 9 data sources and Prophet and XGBoost models, my master's thesis forecasts the origin price of extra virgin olive oil for a cooperative.">Con 9 fuentes de datos y modelos de Prophet y XGBoost, mi TFM anticipa el precio en origen del aceite de oliva virgen extra para una cooperativa.</p>
+            <p data-en="With 9 public sources and a Ridge and Random Forest model, my master's thesis forecasts the origin price of extra virgin olive oil 4 weeks ahead.">Con 9 fuentes públicas y un modelo Ridge y Random Forest, mi TFM anticipa a 4 semanas el precio en origen del aceite de oliva virgen extra.</p>
             <span class="tag" data-en="Master's thesis · Python · Machine Learning">TFM · Python · Machine Learning</span>
           </article>
           <article class="panel veil">
@@ -363,8 +363,8 @@ html.still { scroll-behavior: auto; }
             <div class="card-body"><div class="card-top mono"><span data-en="Master's thesis · ESIC">TFM · ESIC</span><span>2026</span></div>
               <div class="stat"><b>9</b><span data-en="data sources feeding the forecast">fuentes de datos para la previsión</span></div>
               <h3 data-en="Olive oil price predictor">Predictor de precios del AOVE</h3>
-              <p data-en="Medallion architecture and origin-price forecasting with Prophet and XGBoost.">Arquitectura medallion y previsión del precio en origen con Prophet y XGBoost.</p>
-              <div class="chips"><span>Python</span><span>Prophet</span><span>XGBoost</span></div>
+              <p data-en="Medallion architecture and origin-price forecasting with Ridge and Random Forest.">Arquitectura medallion y previsión del precio en origen con Ridge y Random Forest.</p>
+              <div class="chips"><span>Python</span><span>scikit-learn</span><span>XGBoost</span></div>
               <span class="open"><span data-en="View case">Ver caso</span><i>→</i></span></div>
           </article>
         </div>
@@ -766,8 +766,8 @@ const SQL = ["SELECT partida, hotel,", "  escenario, idioma,", "  SUM(importe) A
 const TABLES = ["FACT_CAPEX", "DIM_PARTIDA", "DIM_HOTEL", "DIM_ESCENARIO"];
 const MROWS = [{ k: "ren", l: 0, v: 1 }, { k: "hab", l: 1, v: .72 }, { k: "mob", l: 2, v: .46 }, { k: "lot", l: 3, v: .22 }, { k: "man", l: 0, v: .62 }, { k: "tec", l: 0, v: .38 }];
 
-const SOURCES = ["POOLred", "MAPA", "COI", "FAOSTAT", "AICA", "AEMET", "Copernicus", "MAPA Panel", "INE"];
-const CELLS = ['df = gold.read("precio_origen")', "m = Prophet().fit(df)", "xgb = XGBRegressor().fit(X, y)", "plot(df, m, xgb)"];
+const SOURCES = ["CE · ES", "MAPA", "CE · IT/EL", "CE · UE", "AICA SIMO", "AICA", "AEMET", "COI", "INE"];
+const CELLS = ['df = gold.read("precio_origen")', "ridge = Ridge().fit(X, y)", "rf = RandomForestRegressor().fit(X, y)", "pred = (ridge + rf) / 2"];
 const ROUTE = "M60 290 C 110 240, 150 300, 205 255 S 260 150, 320 175 S 400 250, 450 190 S 520 110, 548 112";
 const ZC = ["#5B8DEF", "#4CC38A", "#F2C811", "#FC8C3A", "#FC4C02"];
 const elevAt = t => .18 + .62 * Math.pow(t, .85) + .1 * Math.sin(t * 15);
@@ -923,11 +923,11 @@ const APPS = {
           <path d="M628 380H916" stroke="#CDD1D9"/><path d="M628 340H916M628 300H916M628 260H916" stroke="#E6E8ED" stroke-dasharray="2 4"/>
           <path d="M832 230V380" stroke="#B4B9C2" stroke-dasharray="2 4"/><text x="836" y="238" class="m" font-size="9" fill="#80868F">${tx("HOY", "TODAY")}</text>
           <path data-r="hist" d="M630 350 C 655 342, 672 300, 700 310 S 748 356, 776 318 S 812 262, 832 280" fill="none" stroke="#0E1014" stroke-width="2.2"/>
-          <path data-r="proph" d="M832 280 C 862 288, 892 262, 916 256" fill="none" stroke="#8FA0AC" stroke-width="2.2" stroke-dasharray="5 4"/>
+          <path data-r="proph" d="M832 280 H 916" fill="none" stroke="#8FA0AC" stroke-width="2.2" stroke-dasharray="5 4"/>
           <path data-r="xgb" d="M832 280 C 860 270, 890 284, 916 268" fill="none" stroke="#2F45FF" stroke-width="2.2"/>
           <rect x="628" y="394" width="10" height="3" fill="#0E1014"/><text x="642" y="398" font-size="10" fill="#5D626D">${tx("Histórico", "History")}</text>
-          <rect x="708" y="394" width="10" height="3" fill="#8FA0AC"/><text x="722" y="398" font-size="10" fill="#5D626D">Prophet</text>
-          <rect x="776" y="394" width="10" height="3" fill="#2F45FF"/><text x="790" y="398" font-size="10" fill="#5D626D">XGBoost</text>
+          <rect x="708" y="394" width="10" height="3" fill="#8FA0AC"/><text x="722" y="398" font-size="10" fill="#5D626D">${tx("No cambia", "No change")}</text>
+          <rect x="776" y="394" width="10" height="3" fill="#2F45FF"/><text x="790" y="398" font-size="10" fill="#5D626D">Ridge + RF</text>
           <text x="916" y="398" text-anchor="end" class="m" font-size="9" fill="#2F45FF">MAE</text>
         </g>
         <text x="628" y="430" class="m" font-size="9.5" fill="#80868F">€/kg · ${tx("precio en origen", "origin price")}</text>
@@ -1112,9 +1112,9 @@ const cases = {
     tfm: {
       cat: "Python · ML · Trabajo Fin de Máster", title: "Modelo predictor de precios del AOVE",
       c: "Una cooperativa agrícola necesitaba anticipar el precio en origen del aceite de oliva virgen extra para mejorar sus decisiones de venta, en un mercado muy volátil.",
-      a: "Diseñé una arquitectura medallion (Bronze/Silver/Gold) que integra 9 fuentes: POOLred y los boletines del MAPA como variable objetivo, y COI, FAOSTAT, AICA, AEMET, Copernicus, el Panel del MAPA y el INE como variables explicativas. Modelé el precio con Prophet y XGBoost y evalué con MAE.",
-      r: "Modelo predictivo visualizado en Power BI, pensado para el uso directo de la cooperativa.",
-      stack: ["Python", "Prophet", "XGBoost", "Power BI"]
+      a: "Diseñé una arquitectura medallion (Bronze/Silver/Gold) que integra 9 fuentes públicas de la Comisión Europea, el MAPA, la AICA, la AEMET, el COI y el INE. Comparé ARIMA, Ridge, Elastic Net, Random Forest y XGBoost con validación por campañas y sin datos del futuro. El modelo final es la media de Ridge y Random Forest.",
+      r: "A 4 semanas, el modelo reduce un 11,9 % el error frente a suponer que el precio no cambia (MAE de 0,143 frente a 0,162 €/kg en 14 campañas). El código y los datos están en GitHub.",
+      stack: ["Python", "scikit-learn", "XGBoost", "statsmodels", "Databricks"]
     },
     strava: {
       cat: "Strava · Claude · Proyecto personal", title: "Rendimiento y plan de entrenamiento",
@@ -1147,9 +1147,9 @@ const cases = {
     tfm: {
       cat: "Python · ML · Master's thesis", title: "Olive oil price predictor",
       c: "An agricultural cooperative needed to anticipate the origin price of extra virgin olive oil to improve its sales decisions in a highly volatile market.",
-      a: "I designed a medallion architecture (Bronze/Silver/Gold) integrating 9 sources: POOLred and MAPA bulletins as the target, plus COI, FAOSTAT, AICA, AEMET, Copernicus, MAPA Panel and INE as explanatory variables. I modelled the price with Prophet and XGBoost and evaluated with MAE.",
-      r: "A predictive model visualised in Power BI, built for the cooperative's direct use.",
-      stack: ["Python", "Prophet", "XGBoost", "Power BI"]
+      a: "I designed a medallion architecture (Bronze/Silver/Gold) integrating 9 public sources from the European Commission, MAPA, AICA, AEMET, COI and INE. I compared ARIMA, Ridge, Elastic Net, Random Forest and XGBoost, validating season by season with no future data. The final model averages Ridge and Random Forest.",
+      r: "Four weeks ahead, the model cuts the error by 11.9% compared with assuming the price does not change (MAE of 0.143 vs 0.162 €/kg over 14 seasons). Code and data are on GitHub.",
+      stack: ["Python", "scikit-learn", "XGBoost", "statsmodels", "Databricks"]
     },
     strava: {
       cat: "Strava · Claude · Personal project", title: "Performance & training plan",
