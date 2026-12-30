@@ -165,6 +165,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Contacto */
 .cta { padding-block: clamp(76px, 10vw, 136px) 60px; }
 .cta h2 { font-size: clamp(2.2rem, 4.6vw, 4.2rem); }
+.cta-note { margin: 18px 0 0; max-width: 52ch; color: var(--muted); font-size: 1.08rem; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 34px; }
 .btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 26px; border-radius: 99px; font-weight: 600; transition: background .25s, color .25s; }
 .btn-blue { background: var(--blue); color: #fff; }
@@ -402,8 +403,8 @@ html.still { scroll-behavior: auto; }
           <div>
             <p class="statement" data-en="I come from business analysis, <span class='dim'>so I start with the question, not the tool.</span>">Vengo del análisis de negocio, <span class="dim">así que empiezo por la pregunta y no por la herramienta.</span></p>
             <div class="rows">
-              <div class="row"><span class="mono" data-en="Oct 2026 – now">Oct 2026 – hoy</span><div><b>Data Analytics Specialist · Ready Go Training</b><span data-en="Dashboards in Looker on BigQuery, API automation with Make and Holded, and spec-driven development (SDD) with AI agents (Claude Code, Gemini).">Dashboards en Looker sobre BigQuery, automatización de APIs con Make y Holded, y desarrollo basado en especificaciones (SDD) con agentes de IA (Claude Code, Gemini).</span></div></div>
-              <div class="row"><span class="mono" data-en="Jan – Jul 2026">Ene – jul 2026</span><div><b data-en="Data Analyst intern · Cívica Software">Data Analyst en prácticas · Cívica Software</b><span data-en="CAPEX report for close to 300 hotels on Power BI and Snowflake, reused as the base for two other reports.">Informe CAPEX para cerca de 300 hoteles con Power BI y Snowflake, reutilizado como base de otros dos informes.</span></div></div>
+              <div class="row"><span class="mono" data-en="Oct 2026 – now">Oct 2026 – hoy</span><div><b data-en="Data, automation and AI · Ready Go Training">Datos, automatización e IA · Ready Go Training</b><span data-en="Dashboards in Looker on BigQuery, API automation with Make and Holded, and spec-driven development (SDD) with AI agents (Claude Code, Gemini).">Dashboards en Looker sobre BigQuery, automatización de APIs con Make y Holded, y desarrollo basado en especificaciones (SDD) con agentes de IA (Claude Code, Gemini).</span></div></div>
+              <div class="row"><span class="mono" data-en="Jan – Jul 2026">Ene – jul 2026</span><div><b data-en="Data and BI, internship · Cívica Software">Datos y BI, en prácticas · Cívica Software</b><span data-en="CAPEX report for close to 300 hotels on Power BI and Snowflake, reused as the base for two other reports.">Informe CAPEX para cerca de 300 hoteles con Power BI y Snowflake, reutilizado como base de otros dos informes.</span></div></div>
               <div class="row"><span class="mono" data-en="Oct 2025 – Oct 2026">Oct 2025 – oct 2026</span><div><b data-en="Master's in Big Data, Business Analytics & AI · ESIC">Máster en Big Data, Business Analytics & IA · ESIC</b><span data-en="Thesis: olive oil price prediction model.">TFM: modelo predictor de precios del AOVE.</span></div></div>
               <div class="row"><span class="mono">2020 – 2025</span><div><b data-en="Degree in Business Administration · Universidad de Granada">Grado en ADE · Universidad de Granada</b><span data-en="The business foundation behind every analysis.">La base de negocio detrás de cada análisis.</span></div></div>
               <div class="row"><span class="mono">Stack</span><div><b>SQL · Python · BigQuery · Snowflake</b><span data-en="Power BI, Looker, dbt (basic), Make, REST APIs, Git, Claude Code, Gemini. English: B2 (certified).">Power BI, Looker, dbt (básico), Make, APIs REST, Git, Claude Code, Gemini. Inglés: B2 certificado.</span></div></div>
@@ -417,6 +418,7 @@ html.still { scroll-behavior: auto; }
       <div class="wrap">
         <p class="eyebrow mono" data-en="Contact">Contacto</p>
         <h2 class="display" data-en="Got a question? <span class='blue'>Let's talk.</span>">¿Tienes una pregunta? <span class="blue">Hablemos.</span></h2>
+        <p class="cta-note" data-en="I move between data analysis, BI, data engineering, automation and applied AI.">Me muevo entre análisis de datos, BI, ingeniería de datos, automatización e IA aplicada.</p>
         <div class="cta-row">
           <a class="btn btn-blue" href="mailto:pablomartinc9@gmail.com?subject=Contacto%20desde%20el%20portfolio" data-en="Write to me">Escríbeme</a>
           <span class="mail"><code>pablomartinc9@gmail.com</code><button id="copy" type="button" data-en="Copy">Copiar</button></span>
@@ -1084,7 +1086,7 @@ const cases = {
       cat: "Power BI & Snowflake · Cadena hotelera (~300 hoteles)", title: "CAPEX EMEA",
       c: "Una cadena hotelera internacional con cerca de 300 hoteles necesitaba un informe de CAPEX fiable para evaluar inversiones entre propiedades, en varios idiomas y escenarios (Real/Presupuesto), partiendo de datos dispersos en Snowflake.",
       a: "Construí el modelo desde cero sobre la capa gold de Snowflake. Implementé drillthrough por jerarquía PEP (SAP WBS) multinivel y resolví una relación ambigua con tablas derivadas filtradas por nivel para evitar problemas de cardinalidad. Añadí parámetros de campo para alternar idioma y escenario sin duplicar el modelo.",
-      r: "Un informe listo para producción, reutilizado como base para el P&L hotelero y el informe de cancelaciones, durante mis prácticas como Data Analyst en Cívica Software (ene–jul 2026).",
+      r: "Un informe listo para producción, reutilizado como base para el P&L hotelero y el informe de cancelaciones, durante mis prácticas en Cívica Software (ene–jul 2026).",
       stack: ["Power BI", "DAX", "Snowflake SQL", "Power Query", "Git"]
     },
     tfm: {
@@ -1120,7 +1122,7 @@ const cases = {
       cat: "Power BI & Snowflake · Hotel chain (~300 properties)", title: "CAPEX EMEA",
       c: "An international hotel chain with close to 300 properties needed a reliable CAPEX report to evaluate investment across properties, in several languages and scenarios (Actual/Budget), starting from data scattered across Snowflake.",
       a: "I built the model from scratch on the Snowflake gold layer. I implemented drillthrough across a multi-level PEP (SAP WBS) hierarchy and resolved an ambiguous relationship with derived tables filtered by level to avoid cardinality issues. I added field parameters to switch language and scenario without duplicating the model.",
-      r: "A production-ready report, reused as the base for the hotel P&L and the cancellations report, during my Data Analyst internship at Cívica Software (Jan–Jul 2026).",
+      r: "A production-ready report, reused as the base for the hotel P&L and the cancellations report, during my internship at Cívica Software (Jan–Jul 2026).",
       stack: ["Power BI", "DAX", "Snowflake SQL", "Power Query", "Git"]
     },
     tfm: {
