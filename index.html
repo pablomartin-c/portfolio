@@ -114,6 +114,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .card.pre { opacity: 0; transform: translateY(36px); }
 .screen { position: relative; aspect-ratio: 960 / 460; max-width: 100%; border-radius: 18px; overflow: hidden; background: #F7F8FA; box-shadow: inset 0 0 0 1px var(--line); }
 .screen .make { position: absolute; inset: 0; }
+.screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.shots figure { margin: 0; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.shots figcaption { margin-top: 8px; color: var(--muted); font-size: .85rem; line-height: 1.3; }
 .card.wide .screen { align-self: center; }
 .card-body { padding: 20px 14px 10px; display: grid; gap: 10px; align-content: start; }
 .card.wide .card-body { padding: 22px 20px 14px; }
@@ -131,10 +136,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .personal-label { display: flex; align-items: center; gap: 14px; margin: 44px 0 14px; color: var(--muted); }
 .personal-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.card.row-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 22px; padding: 20px 24px; }
-.badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; background: #FFE9DE; color: #B53A00; font-family: var(--f-mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
-.badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #FC4C02; }
-.row-card h3 { margin-bottom: 4px; }
 
 /* Ahora */
 .now { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; }
@@ -243,7 +244,7 @@ body.lock { overflow: hidden; }
   .panels { align-self: end; min-height: 370px; max-width: none; }
   .panel { padding: 18px; }
   .grid, .card.wide, .now, .case, .path { grid-template-columns: minmax(0, 1fr); }
-  .card.row-card { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .me { max-width: 150px; }
   .row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .pill.lang { padding: 0 14px; }
@@ -368,11 +369,14 @@ html.still { scroll-behavior: auto; }
         </div>
 
         <p class="personal-label mono" data-en="Personal project">Proyecto personal</p>
-        <article class="card row-card" data-project="strava" tabindex="0" role="button" aria-label="Rendimiento y plan de entrenamiento">
-          <span class="badge">Personal</span>
-          <div><h3 data-en="Performance & training plan">Rendimiento y plan de entrenamiento</h3>
-            <p data-en="Strava connected to Claude to analyse every activity and design training from the data.">Strava conectado a Claude para analizar cada actividad y diseñar el entrenamiento a partir de los datos.</p></div>
-          <span class="open"><span data-en="View case">Ver caso</span><i>→</i></span>
+        <article class="card wide" data-project="strava" tabindex="0" role="button" aria-label="Entrenador personal con IA y datos">
+          <div class="screen"><img src="strava/portada.webp" width="1920" height="920" loading="lazy" alt="Pantallas de la aplicación de entrenamiento y del widget, con datos de ejemplo"></div>
+          <div class="card-body"><div class="card-top mono"><span>Strava + Polar</span><span>2026</span></div>
+            <div class="stat"><b>3</b><span data-en="automatic runs a day, with no manual step">ejecuciones automáticas al día, sin tocar nada</span></div>
+            <h3 data-en="AI training coach on my own data">Entrenador personal con IA y datos</h3>
+            <p data-en="An agent reviews my training every night. A mobile app, an iPhone widget and a Power BI report show the rest.">Un agente revisa mis entrenos cada noche. Una app móvil, un widget para iPhone y un informe de Power BI enseñan el resto.</p>
+            <div class="chips"><span>Python</span><span>Power BI</span><span>Claude</span><span>Strava API</span></div>
+            <span class="open"><span data-en="View case">Ver caso</span><i>→</i></span></div>
         </article>
       </div>
     </section>
@@ -446,6 +450,7 @@ html.still { scroll-behavior: auto; }
         <div><h4 class="mono" id="hR"></h4><p id="mR"></p></div>
       </div>
       <div id="mFlowWrap"><p class="mono flow-title" id="mFlowT"></p><div class="flow" id="mFlow"></div></div>
+      <div id="mShotsWrap" hidden><p class="mono flow-title" id="mShotsT"></p><div class="shots" id="mShots"></div></div>
       <div class="chips" id="mStack"></div>
       <div id="mLinkWrap" hidden><a class="btn btn-blue" id="mLink" target="_blank" rel="noopener"></a></div>
     </div>
@@ -1098,13 +1103,14 @@ const cases = {
       stack: ["Python", "scikit-learn", "XGBoost", "statsmodels", "Databricks"]
     },
     strava: {
-      cat: "Strava · Claude · Proyecto personal", title: "Rendimiento y plan de entrenamiento",
-      c: "Quería entrenar con datos y no con sensaciones: recuperar mi mejor nivel tras la XI Carrera El Grupo (12,7 km y ~260 m de desnivel en Granada), combinando carrera, fuerza y pliometría con un día a la semana sin registro.",
-      a: "Conecté Strava a Claude para analizar cada actividad: parciales por vuelta, frecuencia cardíaca, cadencia y mejores esfuerzos. El análisis mostró que casi todas las carreras acababan por encima de 170 ppm y que había pocos días realmente suaves. Con eso diseñé un bloque de 4 semanas: calidad los lunes, fuerza separada en pierna, empuje y tirón, y tirada larga progresiva por debajo de 150 ppm.",
-      r: "Un plan de entrenamiento basado en datos reales y no en intuiciones, con días suaves de verdad y la intensidad concentrada donde aporta. Los ritmos, las cargas y el volumen se revisan con los datos de Strava cada dos semanas.",
+      cat: "Strava · Polar · Claude · Proyecto personal", title: "Entrenador personal con IA y datos",
+      c: "Mis entrenos estaban repartidos: carrera, fuerza y fútbol en Strava; sueño, recuperación y actividad diaria en Polar. Quería juntarlo todo y tener cada día una respuesta clara sobre cómo voy y qué toca, sin preparar los datos a mano.",
+      a: "Programé en Python la descarga de las dos API, con OAuth, control de límites y reintentos, y un modelo en estrella de 23 tablas para Power BI con 170 medidas DAX. Los cálculos los hace siempre Python; Claude solo los interpreta. Si en su análisis aparece un ritmo o un pulso que no está en los datos, se descarta. Encima monté una app móvil, un widget para iPhone y un agente que trabaja cada noche.",
+      r: "Más de 600 actividades desde 2018 en un solo modelo y 3 ejecuciones automáticas al día: a las 23:35 el agente analiza el entreno, lo compara con sesiones parecidas y propone el ajuste de mañana; a las 0:00 y a las 12:00 se actualizan los datos de Polar en la app. El código tiene 79 pruebas automáticas, con datos inventados.",
       flowT: "Cómo funciona",
-      flow: [["01","<b>Sincronización</b> · Polar Pacer Pro › Polar Flow › Strava"],["02","<b>Extracción</b> · historial paginado de actividades conectado a Claude"],["03","<b>Análisis</b> · parciales, FC, cadencia, mejores esfuerzos y esfuerzo relativo"],["04","<b>Diagnóstico</b> · intensidad real de los días suaves y forma anclada a resultados de carrera"],["05","<b>Plan</b> · bloque de 4 semanas con carrera, fuerza y pliometría"],["06","<b>Revisión</b> · ajuste de ritmos, cargas y volumen cada dos semanas"]],
-      stack: ["Strava API", "Claude", "Polar Flow", "Series temporales", "Análisis de FC"]
+      flow: [["01","<b>Captura</b> · reloj Polar › Polar Flow › Strava"],["02","<b>Descarga</b> · API de Strava y Polar, solo lo nuevo"],["03","<b>Modelo</b> · Python calcula zonas, carga y ritmos, y guarda tablas Parquet"],["04","<b>Agente nocturno</b> · veredicto del entreno y ajuste para mañana, con aviso en el móvil"],["05","<b>App móvil y widget</b> · el día, el progreso y las sesiones que quedan esta semana"],["06","<b>Power BI</b> · informe de 4 páginas: inicio, actividades, carrera, y fuerza y fútbol"]],
+      shots: [["hoy","App: el día y la carga de la semana"],["progreso","App: evolución por deporte"],["analisis","App: análisis de un entreno"],["widget","Widget: lo que queda esta semana"]], shotsT: "Pantallas · datos de ejemplo",
+      stack: ["Python", "pandas", "Power BI", "DAX", "Strava API", "Polar AccessLink API", "Claude Code", "MCP", "JavaScript", "pytest"]
     }
   },
   en: {
@@ -1134,13 +1140,14 @@ const cases = {
       stack: ["Python", "scikit-learn", "XGBoost", "statsmodels", "Databricks"]
     },
     strava: {
-      cat: "Strava · Claude · Personal project", title: "Performance & training plan",
-      c: "I wanted to train on data rather than feel: get back to my best level after the XI Carrera El Grupo (12.7 km and ~260 m elevation in Granada), combining running, strength and plyometrics with one unrecorded day a week.",
-      a: "I connected Strava to Claude to analyse every activity: lap splits, heart rate, cadence and best efforts. The analysis showed that almost every run ended above 170 bpm and that there were few truly easy days. From that I designed a 4-week block: quality sessions on Mondays, strength split into legs, push and pull, and a progressive long run below 150 bpm.",
-      r: "A training plan grounded in real data rather than hunches, with genuinely easy days and intensity placed where it pays off. Pace, load and volume are reviewed against Strava data every two weeks.",
+      cat: "Strava · Polar · Claude · Personal project", title: "AI training coach on my own data",
+      c: "My training data was scattered: running, strength and football in Strava; sleep, recovery and daily activity in Polar. I wanted it in one place, with a clear daily answer on how I am doing and what comes next, without preparing data by hand.",
+      a: "I wrote the Python download for both APIs, with OAuth, rate-limit handling and retries, and a 23-table star schema for Power BI with 170 DAX measures. Python always does the maths; Claude only interprets it. If its analysis contains a pace or heart rate that is not in the data, it is discarded. On top of that I built a mobile app, an iPhone widget and an agent that works every night.",
+      r: "More than 600 activities since 2018 in a single model and 3 automatic runs a day: at 23:35 the agent analyses the workout, compares it with similar sessions and suggests tomorrow's adjustment; at 0:00 and 12:00 the Polar data in the app is refreshed. The code has 79 automated tests, run on made-up data.",
       flowT: "How it works",
-      flow: [["01","<b>Sync</b> · Polar Pacer Pro › Polar Flow › Strava"],["02","<b>Extraction</b> · paginated activity history connected to Claude"],["03","<b>Analysis</b> · splits, HR, cadence, best efforts and relative effort"],["04","<b>Diagnosis</b> · real intensity of easy days, fitness anchored to race results"],["05","<b>Plan</b> · 4-week block with running, strength and plyometrics"],["06","<b>Review</b> · pace, load and volume adjusted every two weeks"]],
-      stack: ["Strava API", "Claude", "Polar Flow", "Time series", "HR analysis"]
+      flow: [["01","<b>Capture</b> · Polar watch › Polar Flow › Strava"],["02","<b>Download</b> · Strava and Polar APIs, new data only"],["03","<b>Model</b> · Python computes zones, load and pace, and stores Parquet tables"],["04","<b>Nightly agent</b> · workout verdict and tomorrow's adjustment, sent to my phone"],["05","<b>Mobile app and widget</b> · today, progress and the sessions left this week"],["06","<b>Power BI</b> · 4-page report: home, activities, running, and strength and football"]],
+      shots: [["hoy","App: today and weekly load"],["progreso","App: progress by sport"],["analisis","App: analysis of a workout"],["widget","Widget: what is left this week"]], shotsT: "Screens in Spanish · sample data",
+      stack: ["Python", "pandas", "Power BI", "DAX", "Strava API", "Polar AccessLink API", "Claude Code", "MCP", "JavaScript", "pytest"]
     }
   }
 };
@@ -1154,6 +1161,9 @@ function fill(id) {
   $("mC").textContent = d.c; $("mA").textContent = d.a; $("mR").textContent = d.r;
   $("mFlowWrap").hidden = !d.flow;
   if (d.flow) { $("mFlowT").textContent = d.flowT; $("mFlow").innerHTML = d.flow.map(([n, t]) => `<div><span class="mono">${n}</span><span>${t}</span></div>`).join(""); }
+  $("mShotsWrap").hidden = !d.shots;
+  $("mShots").innerHTML = d.shots ? d.shots.map(([f, t]) => `<figure><img src="strava/${f}.webp" width="585" height="1200" loading="lazy" alt="${t}"><figcaption>${t}</figcaption></figure>`).join("") : "";
+  if (d.shots) $("mShotsT").textContent = d.shotsT;
   $("mStack").innerHTML = d.stack.map(s => `<span>${s}</span>`).join("");
   $("mLinkWrap").hidden = !d.link;
   if (d.link) { $("mLink").href = d.link[0]; $("mLink").textContent = d.link[1]; }
