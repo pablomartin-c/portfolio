@@ -3,9 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pablo Martín</title>
+<title>Pablo Martín · Datos, automatización e IA aplicada</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Portfolio de Pablo Martín, Data Analytics Specialist en Granada.">
+<meta name="description" content="Un modelo que reduce un 11,9 % el error al prever el precio del aceite, una facturación automatizada y un informe de Power BI para unos 300 hoteles.">
+<link rel="canonical" href="https://pablomartin-c.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pablomartin-c.github.io/portfolio/">
+<meta property="og:title" content="Pablo Martín · Datos, automatización e IA aplicada">
+<meta property="og:description" content="Un modelo que reduce un 11,9 % el error al prever el precio del aceite, una facturación automatizada y un informe de Power BI para unos 300 hoteles.">
+<meta property="og:image" content="https://pablomartin-c.github.io/portfolio/vista-previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Pablo Martín. Convierto preguntas de negocio en respuestas.">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -68,12 +79,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .veil { background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 18px; }
 .lede { margin: 30px 0 0 -18px; padding: 16px 18px; max-width: 58ch; color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.12rem); }
 .lede strong { color: var(--ink); font-weight: 500; }
-.scroll-cue { display: inline-flex; align-items: center; gap: 12px; color: var(--muted); margin-top: 26px; }
-.scroll-cue b { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-weight: 400; animation: bob 2s ease-in-out infinite; background: var(--surface); }
-@keyframes bob { 50% { transform: translateY(6px); } }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 
 /* Story */
-.story { position: relative; z-index: 2; height: 380vh; }
+.story { position: relative; z-index: 2; height: 220vh; }
 .story-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; pointer-events: none; }
 .story-ui { position: relative; height: 100%; display: grid; grid-template-rows: 1fr auto; padding-block: 110px 30px; }
 .panels { position: relative; align-self: center; max-width: 450px; min-height: 320px; }
@@ -111,7 +120,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .card-top { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); }
 .stat { display: flex; align-items: baseline; gap: 12px; padding-block: 4px 6px; border-bottom: 1px solid var(--bg); }
 .stat b { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.2rem, 3.4vw, 3rem); line-height: 1; letter-spacing: -.03em; color: var(--blue); font-variant-numeric: tabular-nums; }
-.stat span { color: var(--muted); font-size: .9rem; line-height: 1.3; }
+.stat > span { color: var(--muted); font-size: .9rem; line-height: 1.3; }
 .card h3 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.3rem, 2vw, 1.75rem); letter-spacing: -.02em; line-height: 1.08; margin: 0; }
 .card p { margin: 0; color: var(--muted); font-size: .95rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -226,7 +235,9 @@ body.lock { overflow: hidden; }
   .links { display: none; }
   .menu-btn { display: inline-flex; }
   .hero { align-items: flex-end; padding-top: 46vh; }
-  .hero-copy { max-width: none; }
+  .hero-copy { max-width: none; display: flex; flex-direction: column; }
+  .hero-cta { order: 1; margin-top: 20px; }
+  .lede { order: 2; margin-top: 18px; }
   .story-ui { grid-template-rows: 1fr auto; row-gap: 14px; padding-top: 80px; }
   .panels { align-self: end; min-height: 370px; max-width: none; }
   .panel { padding: 18px; }
@@ -242,7 +253,7 @@ body.lock { overflow: hidden; }
 html.still { scroll-behavior: auto; }
 .still #stage { display: none; }
 .still .hero h1 > span { animation: none; transform: none; }
-.still .scroll-cue b, .still .live i { animation: none; }
+.still .live i { animation: none; }
 .still .hero { padding-top: 140px; align-items: flex-end; min-height: 0; }
 .still .hero-copy { max-width: none; }
 .still .story { height: auto; }
@@ -277,10 +288,10 @@ html.still { scroll-behavior: auto; }
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <p class="eyebrow mono">Data Analytics Specialist · Granada</p>
+        <p class="eyebrow mono" data-en="Data · Automation · Applied AI · Granada">Datos · Automatización · IA aplicada · Granada</p>
         <h1 class="display"><span data-en="I turn business questions into <span class='blue'>answers.</span>">Convierto preguntas de negocio en <span class="blue">respuestas.</span></span></h1>
-        <p class="lede veil" data-en="I'm Pablo, a <strong>Data Analytics Specialist</strong>. Every project starts with a business question, and the answer takes the form that serves it best: a <strong>Power BI report</strong>, a <strong>forecasting model in Python</strong> or an <strong>automation between tools</strong>.">Soy Pablo, <strong>Data Analytics Specialist</strong>. Cada encargo empieza con una pregunta de negocio, y la respuesta toma la forma que mejor le sirve: un <strong>informe de Power BI</strong>, un <strong>modelo de previsión en Python</strong> o una <strong>automatización entre herramientas</strong>.</p>
-        <a class="scroll-cue mono" href="#historia"><b>↓</b><span data-en="Scroll: the story">Haz scroll: la historia</span></a>
+        <p class="lede veil" data-en="I'm Pablo, and I work with data end to end. Every project starts with a business question, and I build whatever answers it best: a <strong>data model on Snowflake or BigQuery</strong>, a <strong>forecasting model in Python</strong>, an <strong>API automation</strong> or a <strong>tool built with AI agents</strong>.">Soy Pablo y trabajo con datos de punta a punta. Cada encargo empieza con una pregunta de negocio, y construyo lo que mejor la responde: un <strong>modelo de datos en Snowflake o BigQuery</strong>, un <strong>modelo de previsión en Python</strong>, una <strong>automatización entre APIs</strong> o una <strong>herramienta construida con agentes de IA</strong>.</p>
+        <div class="hero-cta"><a class="btn btn-blue" href="#trabajo" data-en="See projects">Ver proyectos</a><a class="btn btn-line" href="CV_Pablo_Martin_Candenas.pdf" target="_blank" rel="noopener" data-en="View CV ↗">Ver CV ↗</a></div>
       </div>
     </div>
   </section>
@@ -298,35 +309,21 @@ html.still { scroll-behavior: auto; }
           <article class="panel veil">
             <span class="mono" data-en="02 · The data">02 · Los datos</span>
             <h2 class="display" data-en="Order out of chaos.">Orden en lo disperso.</h2>
-            <p data-en="I bring data scattered across systems into a model the business trusts. In CAPEX EMEA, a Power BI report on Snowflake for close to 300 hotels, with Actual and Budget scenarios in two languages.">Llevo datos repartidos entre sistemas a un modelo en el que el negocio confía. En CAPEX EMEA, un informe de Power BI sobre Snowflake para cerca de 300 hoteles, con escenarios Real y Presupuesto en dos idiomas.</p>
-            <span class="tag" data-en="CAPEX EMEA · Power BI + Snowflake">CAPEX EMEA · Power BI + Snowflake</span>
+            <p data-en="I bring scattered data into a model the business trusts, and from there I build the answer: an investment report for close to 300 hotels or the price of olive oil 4 weeks ahead.">Llevo datos repartidos a un modelo en el que el negocio confía, y desde ahí construyo la respuesta: un informe de inversión para cerca de 300 hoteles o el precio del aceite a 4 semanas vista.</p>
+            <span class="tag">Snowflake · Power BI · Python</span>
           </article>
           <article class="panel veil">
-            <span class="mono" data-en="03 · The forecast">03 · La previsión</span>
-            <h2 class="display" data-en="The signal in the noise.">La señal entre el ruido.</h2>
-            <p data-en="With 9 data sources and Prophet and XGBoost models, my master's thesis forecasts the origin price of extra virgin olive oil for a cooperative.">Con 9 fuentes de datos y modelos de Prophet y XGBoost, mi TFM anticipa el precio en origen del aceite de oliva virgen extra para una cooperativa.</p>
-            <span class="tag" data-en="Master's thesis · Python · Machine Learning">TFM · Python · Machine Learning</span>
-          </article>
-          <article class="panel veil">
-            <span class="mono" data-en="04 · Automation">04 · La automatización</span>
+            <span class="mono" data-en="03 · Automation">03 · La automatización</span>
             <h2 class="display" data-en="Repetitive work on autopilot.">Lo repetitivo, en piloto automático.</h2>
-            <p data-en="At Ready Go Training, every WooCommerce order becomes an invoice in Holded without copying a single field: cascading customer lookup and duplicate control.">En Ready Go Training, cada pedido de WooCommerce se convierte en una factura en Holded sin copiar un solo dato: búsqueda del cliente en cascada y control de duplicados.</p>
-            <span class="tag" data-en="Make · WooCommerce · Holded API">Make · WooCommerce · Holded API</span>
-          </article>
-          <article class="panel veil">
-            <span class="mono" data-en="05 · Now · in progress">05 · Ahora · en curso</span>
-            <h2 class="display" data-en="Specs and AI agents.">Especificación y agentes de IA.</h2>
-            <p data-en="This is what I'm building now, still in progress: I define what a system must do and how it is checked, AI agents build it from that specification, and every result is validated against it.">Es lo que estoy construyendo ahora, todavía en curso: defino qué debe hacer un sistema y cómo se comprueba, los agentes de IA lo construyen a partir de esa especificación y cada resultado se valida contra ella.</p>
-            <span class="tag" data-en="In progress · SDD with AI agents">En curso · SDD con agentes de IA</span>
+            <p data-en="At Ready Go Training, WooCommerce orders become invoices in Holded without copying a single field. Now I also build tools with AI agents, from a specification I validate.">En Ready Go Training, los pedidos de WooCommerce se convierten en facturas en Holded sin copiar un solo dato. Ahora también construyo herramientas con agentes de IA, a partir de una especificación que después valido.</p>
+            <span class="tag" data-en="Make · APIs · AI agents">Make · APIs · Agentes de IA</span>
           </article>
         </div>
         <div class="chapters" id="chapters">
           <button type="button" data-ch="0" aria-label="Capítulo 1"><span><i></i></span></button>
           <button type="button" data-ch="1" aria-label="Capítulo 2"><span><i></i></span></button>
           <button type="button" data-ch="2" aria-label="Capítulo 3"><span><i></i></span></button>
-          <button type="button" data-ch="3" aria-label="Capítulo 4"><span><i></i></span></button>
-          <button type="button" data-ch="4" aria-label="Capítulo 5"><span><i></i></span></button>
-          <em id="chNum">01 / 05</em>
+          <em id="chNum">01 / 03</em>
         </div>
       </div>
     </div>
@@ -343,7 +340,7 @@ html.still { scroll-behavior: auto; }
           <article class="card wide" data-project="billing" tabindex="0" role="button" aria-label="Facturación automática desde WooCommerce">
             <div class="screen"><div class="make" data-app="billing"></div></div>
             <div class="card-body"><div class="card-top mono"><span>Ready Go Training</span><span>2026</span></div>
-              <div class="stat"><b>23</b><span data-en="modules in one Make scenario">módulos en un escenario de Make</span></div>
+              <div class="stat"><b>~100</b><span data-en="invoices a week, no manual copying">facturas a la semana, sin copiar datos a mano</span></div>
               <h3 data-en="Automatic invoicing from WooCommerce">Facturación automática desde WooCommerce</h3>
               <p data-en="Every paid order becomes a draft invoice in Holded, with the customer found by ID number, email or phone.">Cada pedido cobrado se convierte en una factura en borrador en Holded, con el cliente buscado por DNI, email o teléfono.</p>
               <div class="chips"><span>Make</span><span>Holded API v2</span><span>JSON</span></div>
@@ -352,7 +349,7 @@ html.still { scroll-behavior: auto; }
           <article class="card" data-project="capex" tabindex="0" role="button" aria-label="CAPEX EMEA">
             <div class="screen"><div class="make" data-app="capex"></div></div>
             <div class="card-body"><div class="card-top mono"><span>Cívica Software</span><span>2026</span></div>
-              <div class="stat"><b>~300</b><span data-en="hotels · Actual/Budget · two languages">hoteles · Real/Presupuesto · dos idiomas</span></div>
+              <div class="stat"><b>~300</b><span data-en="hotels in one report, reused in two others">hoteles en un informe, reutilizado en otros dos</span></div>
               <h3>CAPEX EMEA</h3>
               <p data-en="Investment report for an international hotel chain, built on the Snowflake gold layer.">Informe de inversión para una cadena hotelera internacional, construido sobre la capa gold de Snowflake.</p>
               <div class="chips"><span>Power BI</span><span>DAX</span><span>Snowflake</span></div>
@@ -361,10 +358,10 @@ html.still { scroll-behavior: auto; }
           <article class="card" data-project="tfm" tabindex="0" role="button" aria-label="Predictor de precios del AOVE">
             <div class="screen"><div class="make" data-app="tfm"></div></div>
             <div class="card-body"><div class="card-top mono"><span data-en="Master's thesis · ESIC">TFM · ESIC</span><span>2026</span></div>
-              <div class="stat"><b>9</b><span data-en="data sources feeding the forecast">fuentes de datos para la previsión</span></div>
+              <div class="stat"><b><span data-en="−11.9%">−11,9&nbsp;%</span></b><span data-en="error vs assuming the price stays flat">de error frente a suponer que el precio no cambia</span></div>
               <h3 data-en="Olive oil price predictor">Predictor de precios del AOVE</h3>
-              <p data-en="Medallion architecture and origin-price forecasting with Prophet and XGBoost.">Arquitectura medallion y previsión del precio en origen con Prophet y XGBoost.</p>
-              <div class="chips"><span>Python</span><span>Prophet</span><span>XGBoost</span></div>
+              <p data-en="A 4-week forecast of the origin price from 9 public sources, tested over 14 seasons.">Previsión del precio en origen a 4 semanas con 9 fuentes públicas, comprobada en 14 campañas.</p>
+              <div class="chips"><span>Python</span><span>scikit-learn</span><span>XGBoost</span></div>
               <span class="open"><span data-en="View case">Ver caso</span><i>→</i></span></div>
           </article>
         </div>
@@ -405,9 +402,11 @@ html.still { scroll-behavior: auto; }
           <div>
             <p class="statement" data-en="I come from business analysis, <span class='dim'>so I start with the question, not the tool.</span>">Vengo del análisis de negocio, <span class="dim">así que empiezo por la pregunta y no por la herramienta.</span></p>
             <div class="rows">
-              <div class="row"><span class="mono" data-en="Oct 2026 – now">Oct 2026 – hoy</span><div><b>Data Analytics Specialist · Ready Go Training</b><span data-en="Automation with Make and Holded, and spec-driven development (SDD) with AI agents.">Automatización con Make y Holded, y desarrollo basado en especificaciones (SDD) con agentes de IA.</span></div></div>
-              <div class="row"><span class="mono" data-en="Feb – Jul 2026">Feb – jul 2026</span><div><b data-en="Data Analyst intern · Cívica Software">Data Analyst en prácticas · Cívica Software</b><span data-en="Power BI and Snowflake for an international hotel chain.">Power BI y Snowflake para una cadena hotelera internacional.</span></div></div>
+              <div class="row"><span class="mono" data-en="Oct 2026 – now">Oct 2026 – hoy</span><div><b>Data Analytics Specialist · Ready Go Training</b><span data-en="Dashboards in Looker on BigQuery, API automation with Make and Holded, and spec-driven development (SDD) with AI agents (Claude Code, Gemini).">Dashboards en Looker sobre BigQuery, automatización de APIs con Make y Holded, y desarrollo basado en especificaciones (SDD) con agentes de IA (Claude Code, Gemini).</span></div></div>
+              <div class="row"><span class="mono" data-en="Jan – Jul 2026">Ene – jul 2026</span><div><b data-en="Data Analyst intern · Cívica Software">Data Analyst en prácticas · Cívica Software</b><span data-en="CAPEX report for close to 300 hotels on Power BI and Snowflake, reused as the base for two other reports.">Informe CAPEX para cerca de 300 hoteles con Power BI y Snowflake, reutilizado como base de otros dos informes.</span></div></div>
               <div class="row"><span class="mono" data-en="Oct 2025 – Oct 2026">Oct 2025 – oct 2026</span><div><b data-en="Master's in Big Data, Business Analytics & AI · ESIC">Máster en Big Data, Business Analytics & IA · ESIC</b><span data-en="Thesis: olive oil price prediction model.">TFM: modelo predictor de precios del AOVE.</span></div></div>
+              <div class="row"><span class="mono">2020 – 2025</span><div><b data-en="Degree in Business Administration · Universidad de Granada">Grado en ADE · Universidad de Granada</b><span data-en="The business foundation behind every analysis.">La base de negocio detrás de cada análisis.</span></div></div>
+              <div class="row"><span class="mono">Stack</span><div><b>SQL · Python · BigQuery · Snowflake</b><span data-en="Power BI, Looker, dbt (basic), Make, REST APIs, Git, Claude Code, Gemini. English: B2 (certified).">Power BI, Looker, dbt (básico), Make, APIs REST, Git, Claude Code, Gemini. Inglés: B2 certificado.</span></div></div>
             </div>
           </div>
         </div>
@@ -421,8 +420,9 @@ html.still { scroll-behavior: auto; }
         <div class="cta-row">
           <a class="btn btn-blue" href="mailto:pablomartinc9@gmail.com?subject=Contacto%20desde%20el%20portfolio" data-en="Write to me">Escríbeme</a>
           <span class="mail"><code>pablomartinc9@gmail.com</code><button id="copy" type="button" data-en="Copy">Copiar</button></span>
-          <a class="btn btn-line" id="cv" href="__CV_URL__" target="_blank" rel="noopener" hidden data-en="CV ↗">CV ↗</a>
+          <a class="btn btn-line" id="cv" href="CV_Pablo_Martin_Candenas.pdf" target="_blank" rel="noopener" hidden data-en="CV ↗">CV ↗</a>
           <a class="btn btn-line" href="https://www.linkedin.com/in/pablo-mart%C3%ADn-candenas-17ba18229/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn btn-line" href="https://github.com/pablomartin-c" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
     </section>
@@ -445,6 +445,7 @@ html.still { scroll-behavior: auto; }
       </div>
       <div id="mFlowWrap"><p class="mono flow-title" id="mFlowT"></p><div class="flow" id="mFlow"></div></div>
       <div class="chips" id="mStack"></div>
+      <div id="mLinkWrap" hidden><a class="btn btn-blue" id="mLink" target="_blank" rel="noopener"></a></div>
     </div>
   </div>
 </div>
@@ -461,7 +462,7 @@ let lang = "es";
 
 /* ---------- Story: scroll position → chapter (shared by text and particles) ---------- */
 const story = $("historia"), panels = [...document.querySelectorAll(".panel")], chBtns = [...document.querySelectorAll("#chapters button")];
-const CH = 5;
+const CH = 3;
 function storyProgress() {
   const top = story.offsetTop, h = story.offsetHeight - innerHeight;
   return { y: scrollY, top, h, s: clamp((scrollY - top) / Math.max(h, 1)) };
@@ -527,37 +528,17 @@ function buildScene() {
     H.forEach((h, c) => { for (let l = 0; l < h; l++) for (let k = 0; k < 9; k++) { if (i >= N) return; put(F2, i++, (c - 3) * 1.1 + (k % 3 - 1) * .27, -2.2 + l * .3, (Math.floor(k / 3) - 1) * .27, .85, c === 6 ? BLUE : l === h - 1 ? SKY : INK); } });
     const rest = N - i, cols = Math.ceil(Math.sqrt(rest * 2)), rows = Math.ceil(rest / cols);
     for (let j = 0; i < N; i++, j++) put(F2, i, -4.4 + (j % cols) * (8.8 / (cols - 1)), -2.6, -2 + Math.floor(j / cols) * (4 / Math.max(rows - 1, 1)), .36, SLATE); }
-  // 3 · history + forecast fan
-  const F3 = mk();
-  { const f = x => .55 * Math.sin(x * 1.25) + .28 * x; const a = Math.floor(N * .42), b = a + Math.floor(N * .34), c = b + Math.floor(N * .1); let i = 0;
-    for (; i < a; i++) { const x = -4.4 + R() * 5.4; put(F3, i, x, f(x) + (R() - .5) * .3, (R() - .5) * .5, .55, INK); }
-    for (; i < b; i++) { const x = 1 + R() * 3.4, w = (x - 1) * .55; put(F3, i, x, f(x) + (R() - .5) * 2 * w, (R() - .5) * .6, .45, R() < .55 ? BLUE : SKY); }
-    for (; i < c; i++) { const x = 1 + (i - b) / (c - b) * 3.4; put(F3, i, x, f(x), 0, .9, BLUE); }
-    for (; i < N; i++) { const x = -4.4 + (i - c) / (N - c) * 8.8; put(F3, i, x, -2.6, 0, .3, SLATE); } }
-  // 4 · automation flow: modules, links and packets moving along them
-  const F4 = mk(); const NODES = [[-4, 0], [-2, .9], [0, 0], [2, -.9], [4, 0]]; const packIdx = new Map();
+  // 3 · automation flow: modules, links and packets moving along them
+  const F3 = mk(); const NODES = [[-4, 0], [-2, .9], [0, 0], [2, -.9], [4, 0]]; const packIdx = new Map();
   { let i = 0; const nc = [INK, SKY, BLUE, SKY, INK], per = Math.floor(N * .11), link = Math.floor(N * .05);
-    NODES.forEach(([nx, ny], k) => { for (let j = 0; j < per; j++, i++) { const [x, y, z] = ball(.62); put(F4, i, nx + x, ny + y, z, .7, nc[k]); } });
-    for (let k = 0; k < 4; k++) for (let j = 0; j < link; j++, i++) { const t = (j + 1) / (link + 1), [ax, ay] = NODES[k], [bx, by] = NODES[k + 1]; put(F4, i, lerp(ax, bx, t), lerp(ay, by, t), 0, .32, SLATE); }
+    NODES.forEach(([nx, ny], k) => { for (let j = 0; j < per; j++, i++) { const [x, y, z] = ball(.62); put(F3, i, nx + x, ny + y, z, .7, nc[k]); } });
+    for (let k = 0; k < 4; k++) for (let j = 0; j < link; j++, i++) { const t = (j + 1) / (link + 1), [ax, ay] = NODES[k], [bx, by] = NODES[k + 1]; put(F3, i, lerp(ax, bx, t), lerp(ay, by, t), 0, .32, SLATE); }
     const vis = Math.floor(N * .08), first = N - vis;
-    for (; i < N; i++) { const on = i >= first; put(F4, i, 0, 0, 0, on ? 1.05 : 0, BLUE); if (on) packIdx.set(i, (i - first) / vis); } }
-  // 5 · agents orbiting a core
-  const F5 = mk(); const ringIdx = new Map(), agentIdx = new Map();
-  { let i = 0; const core = Math.floor(N * .22), per = Math.floor(N * .17);
-    for (; i < core; i++) { const [x, y, z] = ball(.95 * Math.cbrt(R())); put(F5, i, x, y, z, .8, BLUE); }
-    for (let k = 0; k < 3; k++) for (let j = 0; j < per; j++, i++) { ringIdx.set(i, [k, j / per * 6.283]); put(F5, i, 0, 0, 0, .3, SLATE); }
-    for (let k = 0; k < 6; k++, i++) { agentIdx.set(i, [k % 3, k * 1.047 + (k % 3) * .4]); put(F5, i, 0, 0, 0, 2.5, k % 2 ? INK : SKY); }
-    for (; i < N; i++) { const [x, y, z] = ball(4.4 + R() * .8); put(F5, i, x, y * .7, z - 1, .3, SLATE); } }
-  const RR = [1.8, 2.6, 3.4], TX = [.55, -.45, .25], TZ = [.15, .5, -.35], SP = [.5, -.35, .22];
-  const ringPos = (k, a, out) => { let x = RR[k] * Math.cos(a), y = 0, z = RR[k] * Math.sin(a);
-    const cx = Math.cos(TX[k]), sx = Math.sin(TX[k]); [y, z] = [y * cx - z * sx, y * sx + z * cx];
-    const cz = Math.cos(TZ[k]), sz = Math.sin(TZ[k]); [x, y] = [x * cz - y * sz, x * sz + y * cz]; out[0] = x; out[1] = y; out[2] = z; };
-  const FORMS = [F0, F1, F2, F3, F4, F5];
+    for (; i < N; i++) { const on = i >= first; put(F3, i, 0, 0, 0, on ? 1.05 : 0, BLUE); if (on) packIdx.set(i, (i - first) / vis); } }
+  const FORMS = [F0, F1, F2, F3];
   function target(fi, i, time, out) {
     const F = FORMS[fi], b = i * 3;
-    if (fi === 4 && packIdx.has(i)) { const u = (packIdx.get(i) + time * .07) % 1, seg = u * 4, k = Math.min(3, Math.floor(seg)), t = seg - k; const [ax, ay] = NODES[k], [bx, by] = NODES[k + 1]; out[0] = lerp(ax, bx, t); out[1] = lerp(ay, by, t); out[2] = 0; return; }
-    if (fi === 5 && ringIdx.has(i)) { const [k, a] = ringIdx.get(i); ringPos(k, a + time * SP[k], out); return; }
-    if (fi === 5 && agentIdx.has(i)) { const [k, a] = agentIdx.get(i); ringPos(k, a + time * SP[k], out); return; }
+    if (fi === 3 && packIdx.has(i)) { const u = (packIdx.get(i) + time * .07) % 1, seg = u * 4, k = Math.min(3, Math.floor(seg)), t = seg - k; const [ax, ay] = NODES[k], [bx, by] = NODES[k + 1]; out[0] = lerp(ax, bx, t); out[1] = lerp(ay, by, t); out[2] = 0; return; }
     if (fi === 0) { const w = time * .4 + delay[i] * 6.283; out[0] = F.p[b] + Math.sin(w) * .12; out[1] = F.p[b + 1] + Math.cos(w * 1.3) * .12; out[2] = F.p[b + 2]; return; }
     out[0] = F.p[b]; out[1] = F.p[b + 1]; out[2] = F.p[b + 2];
   }
@@ -592,7 +573,7 @@ function buildScene() {
     if (REDUCED || document.hidden || opacity <= 0) return; // nothing to paint
     const time = clock.getElapsedTime();
     f += (fGoal - f) * .16; if (Math.abs(fGoal - f) < .002) f = fGoal;
-    const fa = Math.floor(f), fb = Math.min(5, fa + 1), fr = f - fa;
+    const fa = Math.floor(f), fb = Math.min(FORMS.length - 1, fa + 1), fr = f - fa;
     mxs += (mx - mxs) * .05; mys += (my - mys) * .05;
     // Desktop: the shape sits right of the text. Phones: above it.
     const st = clamp(f);
@@ -763,8 +744,8 @@ const SQL = ["SELECT partida, hotel,", "  escenario, idioma,", "  SUM(importe) A
 const TABLES = ["FACT_CAPEX", "DIM_PARTIDA", "DIM_HOTEL", "DIM_ESCENARIO"];
 const MROWS = [{ k: "ren", l: 0, v: 1 }, { k: "hab", l: 1, v: .72 }, { k: "mob", l: 2, v: .46 }, { k: "lot", l: 3, v: .22 }, { k: "man", l: 0, v: .62 }, { k: "tec", l: 0, v: .38 }];
 
-const SOURCES = ["POOLred", "MAPA", "COI", "FAOSTAT", "AICA", "AEMET", "Copernicus", "MAPA Panel", "INE"];
-const CELLS = ['df = gold.read("precio_origen")', "m = Prophet().fit(df)", "xgb = XGBRegressor().fit(X, y)", "plot(df, m, xgb)"];
+const SOURCES = ["CE · ES", "MAPA", "CE · IT/EL", "CE · UE", "AICA SIMO", "AICA", "AEMET", "COI", "INE"];
+const CELLS = ['df = gold.read("precio_origen")', "ridge = Ridge().fit(X, y)", "rf = RandomForestRegressor().fit(X, y)", "pred = (ridge + rf) / 2"];
 const ROUTE = "M60 290 C 110 240, 150 300, 205 255 S 260 150, 320 175 S 400 250, 450 190 S 520 110, 548 112";
 const ZC = ["#5B8DEF", "#4CC38A", "#F2C811", "#FC8C3A", "#FC4C02"];
 const elevAt = t => .18 + .62 * Math.pow(t, .85) + .1 * Math.sin(t * 15);
@@ -920,11 +901,11 @@ const APPS = {
           <path d="M628 380H916" stroke="#CDD1D9"/><path d="M628 340H916M628 300H916M628 260H916" stroke="#E6E8ED" stroke-dasharray="2 4"/>
           <path d="M832 230V380" stroke="#B4B9C2" stroke-dasharray="2 4"/><text x="836" y="238" class="m" font-size="9" fill="#80868F">${tx("HOY", "TODAY")}</text>
           <path data-r="hist" d="M630 350 C 655 342, 672 300, 700 310 S 748 356, 776 318 S 812 262, 832 280" fill="none" stroke="#0E1014" stroke-width="2.2"/>
-          <path data-r="proph" d="M832 280 C 862 288, 892 262, 916 256" fill="none" stroke="#8FA0AC" stroke-width="2.2" stroke-dasharray="5 4"/>
+          <path data-r="proph" d="M832 280 H 916" fill="none" stroke="#8FA0AC" stroke-width="2.2" stroke-dasharray="5 4"/>
           <path data-r="xgb" d="M832 280 C 860 270, 890 284, 916 268" fill="none" stroke="#2F45FF" stroke-width="2.2"/>
           <rect x="628" y="394" width="10" height="3" fill="#0E1014"/><text x="642" y="398" font-size="10" fill="#5D626D">${tx("Histórico", "History")}</text>
-          <rect x="708" y="394" width="10" height="3" fill="#8FA0AC"/><text x="722" y="398" font-size="10" fill="#5D626D">Prophet</text>
-          <rect x="776" y="394" width="10" height="3" fill="#2F45FF"/><text x="790" y="398" font-size="10" fill="#5D626D">XGBoost</text>
+          <rect x="708" y="394" width="10" height="3" fill="#8FA0AC"/><text x="722" y="398" font-size="10" fill="#5D626D">${tx("No cambia", "No change")}</text>
+          <rect x="776" y="394" width="10" height="3" fill="#2F45FF"/><text x="790" y="398" font-size="10" fill="#5D626D">Ridge + RF</text>
           <text x="916" y="398" text-anchor="end" class="m" font-size="9" fill="#2F45FF">MAE</text>
         </g>
         <text x="628" y="430" class="m" font-size="9.5" fill="#80868F">€/kg · ${tx("precio en origen", "origin price")}</text>
@@ -1094,7 +1075,7 @@ const cases = {
       cat: "Make · WooCommerce · Holded API v2 · Ready Go Training", title: "Facturación automática desde WooCommerce",
       c: "En Ready Go Training, cada pedido cobrado en la tienda online se facturaba a mano en Holded: buscar al cliente, darlo de alta si no existía y copiar las líneas del pedido una a una. El escenario de Make heredado tenía ramas vacías, un contacto fijo y ningún control de duplicados.",
       a: "Rediseñé el escenario completo. Lista los pedidos en estado Procesando, busca al cliente en cascada (DNI, después email, después teléfono) y solo lanza la siguiente búsqueda si la anterior falla. Si no existe, lo da de alta traduciendo el código de provincia a su nombre. Agrega una línea por producto con su SKU y crea la factura en borrador por HTTP contra la API v2 de Holded. Descarté la app nativa de Make porque no tiene módulos de facturas ni filtra contactos por DNI o email.",
-      r: "Probado de principio a fin con un pedido real en el entorno de pruebas. Una nota en el pedido impide facturarlo dos veces y la aprobación final queda en manos de una persona. Se ejecuta de forma manual o programada y está listo para pasar a producción.",
+      r: "Ya está en uso: genera unas 100 facturas a la semana y sustituye la facturación manual, pedido a pedido. Una nota en el pedido impide facturarlo dos veces y la aprobación final queda en manos de una persona. Antes de ponerlo en marcha lo probé de principio a fin con un pedido real en el entorno de pruebas.",
       flowT: "Flujo del escenario",
       flow: [["01","<b>Pedidos en Procesando</b> · se leen de WooCommerce, los más antiguos primero"],["02","<b>Control de duplicados</b> · se descartan los pedidos que ya tienen la nota de factura"],["03","<b>Cliente en cascada</b> · DNI › email › teléfono, con If-Else anidados"],["04","<b>Alta si no existe</b> · con la provincia traducida de código ISO a nombre"],["05","<b>Líneas de factura</b> · una por producto, con SKU, unidades y precio"],["06","<b>Factura en borrador</b> · en Holded, y nota con su ID en el pedido"]],
       stack: ["Make", "WooCommerce REST API", "Holded API v2", "HTTP Bearer", "JSON", "If-Else + Merge"]
@@ -1103,15 +1084,16 @@ const cases = {
       cat: "Power BI & Snowflake · Cadena hotelera (~300 hoteles)", title: "CAPEX EMEA",
       c: "Una cadena hotelera internacional con cerca de 300 hoteles necesitaba un informe de CAPEX fiable para evaluar inversiones entre propiedades, en varios idiomas y escenarios (Real/Presupuesto), partiendo de datos dispersos en Snowflake.",
       a: "Construí el modelo desde cero sobre la capa gold de Snowflake. Implementé drillthrough por jerarquía PEP (SAP WBS) multinivel y resolví una relación ambigua con tablas derivadas filtradas por nivel para evitar problemas de cardinalidad. Añadí parámetros de campo para alternar idioma y escenario sin duplicar el modelo.",
-      r: "Un informe listo para producción, reutilizado como base para el P&L hotelero y el informe de cancelaciones, durante mis prácticas como Data Analyst en Cívica Software (feb–jul 2026).",
+      r: "Un informe listo para producción, reutilizado como base para el P&L hotelero y el informe de cancelaciones, durante mis prácticas como Data Analyst en Cívica Software (ene–jul 2026).",
       stack: ["Power BI", "DAX", "Snowflake SQL", "Power Query", "Git"]
     },
     tfm: {
       cat: "Python · ML · Trabajo Fin de Máster", title: "Modelo predictor de precios del AOVE",
       c: "Una cooperativa agrícola necesitaba anticipar el precio en origen del aceite de oliva virgen extra para mejorar sus decisiones de venta, en un mercado muy volátil.",
-      a: "Diseñé una arquitectura medallion (Bronze/Silver/Gold) que integra 9 fuentes: POOLred y los boletines del MAPA como variable objetivo, y COI, FAOSTAT, AICA, AEMET, Copernicus, el Panel del MAPA y el INE como variables explicativas. Modelé el precio con Prophet y XGBoost y evalué con MAE.",
-      r: "Modelo predictivo visualizado en Power BI, pensado para el uso directo de la cooperativa.",
-      stack: ["Python", "Prophet", "XGBoost", "Power BI"]
+      a: "Diseñé una arquitectura medallion (Bronze/Silver/Gold) que integra 9 fuentes públicas de la Comisión Europea, el MAPA, la AICA, la AEMET, el COI y el INE. Comparé ARIMA, Ridge, Elastic Net, Random Forest y XGBoost con validación por campañas y sin datos del futuro. El modelo final es la media de Ridge y Random Forest.",
+      r: "A 4 semanas, el modelo reduce un 11,9 % el error frente a suponer que el precio no cambia (MAE de 0,143 frente a 0,162 €/kg en 14 campañas). El código y los datos están en GitHub.",
+      link: ["https://github.com/pablomartin-c/tfm-aove", "Ver el código en GitHub ↗"],
+      stack: ["Python", "scikit-learn", "XGBoost", "statsmodels", "Databricks"]
     },
     strava: {
       cat: "Strava · Claude · Proyecto personal", title: "Rendimiento y plan de entrenamiento",
@@ -1129,7 +1111,7 @@ const cases = {
       cat: "Make · WooCommerce · Holded API v2 · Ready Go Training", title: "Automatic invoicing from WooCommerce",
       c: "At Ready Go Training, every paid order in the online store was invoiced by hand in Holded: find the customer, create them if missing and copy the order lines one by one. The inherited Make scenario had empty branches, a hard-coded contact and no protection against duplicates.",
       a: "I redesigned the whole scenario. It lists orders in Processing status and looks up the customer in a cascade (ID number, then email, then phone), running each lookup only if the previous one fails. If the customer doesn't exist, it creates them, translating the province code into its name. It aggregates one line per product with its SKU and creates a draft invoice over HTTP against the Holded API v2. I ruled out Make's native app because it has no invoice modules and can't filter contacts by ID or email.",
-      r: "Tested end to end with a real order in the test environment. A note on the order prevents invoicing it twice, and final approval stays with a person. It runs manually or on a schedule and is ready for production.",
+      r: "It is in use: it creates about 100 invoices a week and replaces manual, order-by-order invoicing. A note on the order prevents invoicing it twice, and final approval stays with a person. Before going live, I tested it end to end with a real order in the test environment.",
       flowT: "Scenario flow",
       flow: [["01","<b>Processing orders</b> · read from WooCommerce, oldest first"],["02","<b>Duplicate check</b> · orders that already have the invoice note are skipped"],["03","<b>Cascading lookup</b> · ID › email › phone, with nested If-Else"],["04","<b>Create if missing</b> · province translated from ISO code to name"],["05","<b>Invoice lines</b> · one per product, with SKU, units and price"],["06","<b>Draft invoice</b> · in Holded, plus a note with its ID on the order"]],
       stack: ["Make", "WooCommerce REST API", "Holded API v2", "HTTP Bearer", "JSON", "If-Else + Merge"]
@@ -1138,15 +1120,16 @@ const cases = {
       cat: "Power BI & Snowflake · Hotel chain (~300 properties)", title: "CAPEX EMEA",
       c: "An international hotel chain with close to 300 properties needed a reliable CAPEX report to evaluate investment across properties, in several languages and scenarios (Actual/Budget), starting from data scattered across Snowflake.",
       a: "I built the model from scratch on the Snowflake gold layer. I implemented drillthrough across a multi-level PEP (SAP WBS) hierarchy and resolved an ambiguous relationship with derived tables filtered by level to avoid cardinality issues. I added field parameters to switch language and scenario without duplicating the model.",
-      r: "A production-ready report, reused as the base for the hotel P&L and the cancellations report, during my Data Analyst internship at Cívica Software (Feb–Jul 2026).",
+      r: "A production-ready report, reused as the base for the hotel P&L and the cancellations report, during my Data Analyst internship at Cívica Software (Jan–Jul 2026).",
       stack: ["Power BI", "DAX", "Snowflake SQL", "Power Query", "Git"]
     },
     tfm: {
       cat: "Python · ML · Master's thesis", title: "Olive oil price predictor",
       c: "An agricultural cooperative needed to anticipate the origin price of extra virgin olive oil to improve its sales decisions in a highly volatile market.",
-      a: "I designed a medallion architecture (Bronze/Silver/Gold) integrating 9 sources: POOLred and MAPA bulletins as the target, plus COI, FAOSTAT, AICA, AEMET, Copernicus, MAPA Panel and INE as explanatory variables. I modelled the price with Prophet and XGBoost and evaluated with MAE.",
-      r: "A predictive model visualised in Power BI, built for the cooperative's direct use.",
-      stack: ["Python", "Prophet", "XGBoost", "Power BI"]
+      a: "I designed a medallion architecture (Bronze/Silver/Gold) integrating 9 public sources from the European Commission, MAPA, AICA, AEMET, COI and INE. I compared ARIMA, Ridge, Elastic Net, Random Forest and XGBoost, validating season by season with no future data. The final model averages Ridge and Random Forest.",
+      r: "Four weeks ahead, the model cuts the error by 11.9% compared with assuming the price does not change (MAE of 0.143 vs 0.162 €/kg over 14 seasons). Code and data are on GitHub.",
+      link: ["https://github.com/pablomartin-c/tfm-aove", "See the code on GitHub ↗"],
+      stack: ["Python", "scikit-learn", "XGBoost", "statsmodels", "Databricks"]
     },
     strava: {
       cat: "Strava · Claude · Personal project", title: "Performance & training plan",
@@ -1170,6 +1153,8 @@ function fill(id) {
   $("mFlowWrap").hidden = !d.flow;
   if (d.flow) { $("mFlowT").textContent = d.flowT; $("mFlow").innerHTML = d.flow.map(([n, t]) => `<div><span class="mono">${n}</span><span>${t}</span></div>`).join(""); }
   $("mStack").innerHTML = d.stack.map(s => `<span>${s}</span>`).join("");
+  $("mLinkWrap").hidden = !d.link;
+  if (d.link) { $("mLink").href = d.link[0]; $("mLink").textContent = d.link[1]; }
 }
 function openCase(card) {
   current = card.dataset.project; lastFocus = card;
